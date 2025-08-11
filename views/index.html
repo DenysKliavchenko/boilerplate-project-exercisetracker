@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <title>Exercise tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/style.css?v=1.0.0" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Exercise tracker</h1>
+
+      <div class="grid">
+        <div class="panel">
+          <h2>Create a New User</h2>
+          <div class="caption">POST /api/users</div>
+          <form id="create-user" action="/api/users" method="post">
+            <div class="form-row">
+              <input class="input" type="text" name="username" placeholder="username" required />
+            </div>
+            <div class="form-row">
+              <button class="btn" type="submit">Submit</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>Add exercises</h2>
+          <div class="caption">POST /api/users/:id/exercises</div>
+          <form id="add-ex" action="/api/users/ID_PLACEHOLDER/exercises" method="post" onsubmit="injectId(event)">
+            <div class="form-row">
+              <input class="input" type="text" name=":_id" placeholder=":_id" id="uid" />
+            </div>
+            <div class="form-row">
+              <input class="input" type="text" name="description" placeholder="description*" required />
+            </div>
+            <div class="form-row">
+              <input class="input" type="number" name="duration" placeholder="duration* (mins.)" required />
+            </div>
+            <div class="form-row">
+              <input class="input" type="date" name="date" placeholder="date (yyyy-mm-dd)" />
+            </div>
+            <div class="form-row">
+              <button class="btn" type="submit">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="hint">
+        GET user's exercise log:
+        <span class="code">GET /api/users/:id/logs?[from][&to][&limit]</span>
+        <br />
+        [ ] = optional • from, to = yyyy-mm-dd • limit = number
+      </div>
+    </div>
+
+    <script>
+      // Підставляємо _id у URL форми додавання вправи
+      function injectId(e) {
+        const form = e.target;
+        const idField = document.getElementById('uid');
+        const id = (idField.value || '').trim();
+        if (!id) return; // нехай сервер відхилить
+        form.action = '/api/users/' + encodeURIComponent(id) + '/exercises';
+      }
+    </script>
+  </body>
+</html>
